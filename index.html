@@ -1,137 +1,148 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora de Física: Cinemática e Dinâmica</title>
+    <title>Portal de Física Interativa</title>
     <style>
-        :root {
-            --primary: #2563eb;
-            --bg: #f8fafc;
-            --card: #ffffff;
-            --text: #1e293b;
-        }
-        body {
-            font-family: system-ui, -apple-system, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-        }
-        .container {
-            max-width: 500px;
-            width: 100%;
-            background: var(--card);
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
-        }
-        h1 { font-size: 1.5rem; text-align: center; margin-bottom: 25px; }
-        .input-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 5px; font-weight: 500; }
-        input {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            box-sizing: border-box;
-            font-size: 1rem;
-        }
-        button {
-            width: 100%;
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 6px;
-            font-size: 1rem;
-            cursor: pointer;
-            font-weight: 600;
-            margin-top: 10px;
-        }
+        :root { --p: #2563eb; --bg: #f1f5f9; --c: #ffffff; --t: #0f172a; --tl: #475569; --b: #e2e8f0; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+        body { background: var(--bg); color: var(--t); padding: 30px 15px; display: flex; justify-content: center; line-height: 1.5; }
+        .container { max-width: 800px; width: 100%; background: var(--c); padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        h1, h2 { color: var(--p); text-align: center; margin-bottom: 20px; }
+        h2 { text-align: left; font-size: 1.2rem; margin-top: 15px; border-bottom: 1px solid var(--b); padding-bottom: 5px; }
+        p, li { color: var(--tl); margin-bottom: 8px; font-size: 0.95rem; }
+        ul { margin-left: 20px; margin-bottom: 15px; }
+        .tabs { display: flex; border-bottom: 2px solid var(--b); margin-bottom: 20px; gap: 5px; }
+        .tab-btn { padding: 10px 15px; font-weight: 600; background: none; border: none; color: var(--tl); cursor: pointer; border-bottom: 3px solid transparent; }
+        .tab-btn.active { color: var(--p); border-bottom-color: var(--p); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 15px; }
+        .field { display: flex; flex-direction: column; }
+        label { margin-bottom: 4px; font-weight: 500; font-size: 0.9rem; }
+        input { padding: 10px; border: 1px solid var(--b); border-radius: 6px; font-size: 0.95rem; }
+        button { width: 100%; background: var(--p); color: white; border: none; padding: 12px; border-radius: 6px; font-weight: 600; cursor: pointer; }
         button:hover { background: #1d4ed8; }
-        .results {
-            margin-top: 25px;
-            padding-top: 20px;
-            border-top: 2px solid #e2e8f0;
-            display: none;
-        }
-        .results h2 { font-size: 1.2rem; margin-bottom: 15px; }
-        .result-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 8px 0;
-            border-bottom: 1px solid #f1f5f9;
-        }
-        .result-item span:first-child { font-weight: 500; }
+        .box { margin-top: 20px; padding: 15px; background: #f8fafc; border-radius: 8px; border: 1px solid var(--b); }
+        .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--b); font-size: 0.95rem; }
+        .row:last-child { border-bottom: none; }
+        .row span:last-child { font-weight: 700; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-top: 20px; }
+        .card { background: #f8fafc; border: 1px solid var(--b); border-radius: 8px; padding: 15px; border-top: 4px solid var(--p); }
+        .card.ch { border-top-color: #eab308; }
+        .card.fl { border-top-color: #22c55e; }
+        .card-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 10px; }
+        .time { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--b); font-weight: bold; color: var(--p); }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>Calculadora de Física</h1>
+    <h1>Portal de Física Interativa</h1>
     
-    <div class="input-group">
-        <label for="massa">Massa (kg):</label>
-        <input type="number" id="massa" placeholder="Ex: 10" step="any" min="0">
+    <div class="tabs">
+        <button class="tab-btn active" onclick="tab('teoria')">Teoria</button>
+        <button class="tab-btn" onclick="tab('calc')">Calculadora</button>
+        <button class="tab-btn" onclick="tab('sim')">Simulador Animal</button>
     </div>
     
-    <div class="input-group">
-        <label for="distancia">Deslocamento / Distância (m):</label>
-        <input type="number" id="distancia" placeholder="Ex: 100" step="any" min="0">
+    <div id="teoria" class="tab-content active">
+        <h2>Cinemática</h2>
+        <ul>
+            <li><strong>Deslocamento (m):</strong> Mudança de posição no espaço.</li>
+            <li><strong>Velocidade (m/s):</strong> Taxa de deslocamento pelo tempo ($v = d / t$).</li>
+            <li><strong>Aceleração (m/s²):</strong> Variação da velocidade pelo tempo ($a = v / t$).</li>
+        </ul>
+        <h2>Dinâmica e Energia</h2>
+        <ul>
+            <li><strong>Força (N):</strong> Ação que muda o movimento ($F = m \cdot a$).</li>
+            <li><strong>Trabalho (J):</strong> Energia gasta no deslocamento ($T = F \cdot d$).</li>
+            <li><strong>Potência (W):</strong> Rapidez com que o trabalho é feito ($P = T / t$).</li>
+        </ul>
     </div>
     
-    <div class="input-group">
-        <label for="tempo">Tempo (s):</label>
-        <input type="number" id="tempo" placeholder="Ex: 5" step="any" min="0.001">
+    <div id="calc" class="tab-content">
+        <p>Calcule a física cinemática e dinâmica a partir do repouso.</p>
+        <div class="grid">
+            <div class="field"><label>Massa (kg)</label><input type="number" id="m" placeholder="Ex: 10"></div>
+            <div class="field"><label>Deslocamento (m)</label><input type="number" id="d" placeholder="Ex: 100"></div>
+            <div class="field"><label>Tempo (s)</label><input type="number" id="t" placeholder="Ex: 5"></div>
+        </div>
+        <button onclick="calcular()">Calcular</button>
+        <div class="box" id="resC" style="display:none;">
+            <div class="row"><span>Velocidade Média:</span><span id="rV">0 m/s</span></div>
+            <div class="row"><span>Aceleração Média:</span><span id="rA">0 m/s²</span></div>
+            <div class="row"><span>Força Resultante:</span><span id="rF">0 N</span></div>
+            <div class="row"><span>Trabalho Realizado:</span><span id="rT">0 J</span></div>
+            <div class="row"><span>Energia Cinética:</span><span id="rE">0 J</span></div>
+            <div class="row"><span>Potência Média:</span><span id="rP">0 W</span></div>
+        </div>
     </div>
-
-    <button onclick="calcularFisica()">Calcular Resultados</button>
-
-    <div class="results" id="outputSection">
-        <h2>Resultados Obtidos:</h2>
-        <div class="result-item"><span>Velocidade Média:</span><span id="resVel">0 m/s</span></div>
-        <div class="result-item"><span>Aceleração Constante:</span><span id="resAce">0 m/s²</span></div>
-        <div class="result-item"><span>Força Resultante:</span><span id="resFor">0 N</span></div>
-        <div class="result-item"><span>Trabalho Realizado:</span><span id="resTra">0 J</span></div>
-        <div class="result-item"><span>Energia Cinética Máxima:</span><span id="resEne">0 J</span></div>
-        <div class="result-item"><span>Potência Média:</span><span id="resPot">0 W</span></div>
+    
+    <div id="sim" class="tab-content">
+        <p>Compare o tempo de travessia com dados físicos e biológicos reais.</p>
+        <div class="field" style="margin-bottom: 15px;">
+            <label>Distância da Pista (metros):</label>
+            <input type="number" id="dp" value="100">
+        </div>
+        <button onclick="simular()">Simular Corrida</button>
+        <div class="cards" id="resS" style="display:none;">
+            <div class="card ch">
+                <div class="card-title">🐆 Guepardo</div>
+                <p>• Peso: 50 kg | Vel: 29 m/s</p>
+                <p>• Acel: 10 m/s² | Força: 500 N</p>
+                <p>• Potência: ~12000 W</p>
+                <div class="time">Tempo: <span id="tC">0s</span></div>
+            </div>
+            <div class="card">
+                <div class="card-title">🏃 Humano</div>
+                <p>• Peso: 80 kg | Vel: 12 m/s</p>
+                <p>• Acel: 4.5 m/s² | Força: 360 N</p>
+                <p>• Potência: ~2200 W</p>
+                <div class="time">Tempo: <span id="tH">0s</span></div>
+            </div>
+            <div class="card fl">
+                <div class="card-title">🪰 Mosca</div>
+                <p>• Peso: 0.00002 kg | Vel: 2.2 m/s</p>
+                <p>• Acel: 2.5 m/s² | Força: 0.00005 N</p>
+                <p>• Potência: ~0.0001 W</p>
+                <div class="time">Tempo: <span id="tF">0s</span></div>
+            </div>
+        </div>
     </div>
 </div>
 
 <script>
-function calcularFisica() {
-    const m = parseFloat(document.getElementById('massa').value);
-    const d = parseFloat(document.getElementById('distancia').value);
-    const t = parseFloat(document.getElementById('tempo').value);
+function tab(id) {
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.currentTarget.classList.add('active');
+}
 
-    if (isNaN(m) || isNaN(d) || isNaN(t) || t <= 0) {
-        alert("Por favor, insira valores válidos e certifique-se de que o tempo seja maior que zero.");
-        return;
-    }
+function calcular() {
+    const m = parseFloat(document.getElementById('m').value), d = parseFloat(document.getElementById('d').value), t = parseFloat(document.getElementById('t').value);
+    if(isNaN(m)||isNaN(d)||isNaN(t)||t<=0) return alert("Insira valores válidos!");
+    const v = d/t, a = (2*d)/Math.pow(t,2), f = m*a, tr = f*d, e = 0.5*m*v*v, p = tr/t;
+    document.getElementById('rV').innerText = v.toFixed(2)+' m/s';
+    document.getElementById('rA').innerText = a.toFixed(2)+' m/s²';
+    document.getElementById('rF').innerText = f.toFixed(2)+' N';
+    document.getElementById('rT').innerText = tr.toFixed(2)+' J';
+    document.getElementById('rE').innerText = e.toFixed(2)+' J';
+    document.getElementById('rP').innerText = p.toFixed(2)+' W';
+    document.getElementById('resC').style.display = 'block';
+}
 
-    // Fórmulas físicas (Movimento Uniformemente Variado partindo do repouso)
-    const velocidade = d / t;
-    const aceleracao = (2 * d) / Math.pow(t, 2);
-    const forca = m * aceleracao;
-    const trabalho = forca * d;
-    const energiaCinetica = 0.5 * m * Math.pow(velocidade, 2);
-    const potencia = trabalho / t;
-
-    // Atualiza a tela
-    document.getElementById('resVel').innerText = `${velocidade.toFixed(2)} m/s`;
-    document.getElementById('resAce').innerText = `${aceleracao.toFixed(2)} m/s²`;
-    document.getElementById('resFor').innerText = `${forca.toFixed(2)} N`;
-    document.getElementById('resTra').innerText = `${trabalho.toFixed(2)} J`;
-    document.getElementById('resEne').innerText = `${energiaCinetica.toFixed(2)} J`;
-    document.getElementById('resPot').innerText = `${potencia.toFixed(2)} W`;
-
-    // Mostra o bloco de resultados
-    document.getElementById('outputSection').style.display = 'block';
+function simular() {
+    const d = parseFloat(document.getElementById('dp').value);
+    if(isNaN(d)||d<=0) return alert("Insira uma distância válida!");
+    document.getElementById('tC').innerText = (d/29).toFixed(2)+' s';
+    document.getElementById('tH').innerText = (d/12).toFixed(2)+' s';
+    document.getElementById('tF').innerText = (d/2.2).toFixed(2)+' s';
+    document.getElementById('resS').style.display = 'grid';
 }
 </script>
-
 </body>
 </html>
