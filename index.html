@@ -1,148 +1,138 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal de Física Interativa</title>
+    <title>Portal Dinâmico de Física e Biomecânica</title>
     <style>
-        :root { --p: #2563eb; --bg: #f1f5f9; --c: #ffffff; --t: #0f172a; --tl: #475569; --b: #e2e8f0; }
+        :root { --p: #2563eb; --bg: #0f172a; --c: #1e293b; --t: #f8fafc; --tl: #94a3b8; --b: #334155; --accent: #38bdf8; }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
-        body { background: var(--bg); color: var(--t); padding: 30px 15px; display: flex; justify-content: center; line-height: 1.5; }
-        .container { max-width: 800px; width: 100%; background: var(--c); padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
-        h1, h2 { color: var(--p); text-align: center; margin-bottom: 20px; }
-        h2 { text-align: left; font-size: 1.2rem; margin-top: 15px; border-bottom: 1px solid var(--b); padding-bottom: 5px; }
-        p, li { color: var(--tl); margin-bottom: 8px; font-size: 0.95rem; }
-        ul { margin-left: 20px; margin-bottom: 15px; }
-        .tabs { display: flex; border-bottom: 2px solid var(--b); margin-bottom: 20px; gap: 5px; }
-        .tab-btn { padding: 10px 15px; font-weight: 600; background: none; border: none; color: var(--tl); cursor: pointer; border-bottom: 3px solid transparent; }
-        .tab-btn.active { color: var(--p); border-bottom-color: var(--p); }
+        body { background: var(--bg); color: var(--t); padding: 25px 15px; display: flex; justify-content: center; line-height: 1.5; }
+        .container { max-width: 900px; width: 100%; background: var(--c); padding: 25px; border-radius: 16px; border: 1px solid var(--b); box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        h1 { color: var(--accent); text-align: center; margin-bottom: 25px; font-size: 1.8rem; text-transform: uppercase; letter-spacing: 1px; }
+        h2 { font-size: 1.2rem; color: var(--accent); margin: 20px 0 10px 0; display: flex; align-items: center; gap: 8px; }
+        .tabs { display: flex; border-bottom: 2px solid var(--b); margin-bottom: 25px; gap: 10px; overflow-x: auto; }
+        .tab-btn { padding: 12px 18px; font-weight: 600; background: none; border: none; color: var(--tl); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; transition: 0.2s; }
+        .tab-btn:hover { color: var(--t); }
+        .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
         .tab-content { display: none; }
         .tab-content.active { display: block; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 15px; }
-        .field { display: flex; flex-direction: column; }
-        label { margin-bottom: 4px; font-weight: 500; font-size: 0.9rem; }
-        input { padding: 10px; border: 1px solid var(--b); border-radius: 6px; font-size: 0.95rem; }
-        button { width: 100%; background: var(--p); color: white; border: none; padding: 12px; border-radius: 6px; font-weight: 600; cursor: pointer; }
-        button:hover { background: #1d4ed8; }
-        .box { margin-top: 20px; padding: 15px; background: #f8fafc; border-radius: 8px; border: 1px solid var(--b); }
-        .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--b); font-size: 0.95rem; }
+        
+        /* Aba Teoria Interativa */
+        .interactive-card { background: #111827; border: 1px solid var(--b); border-radius: 10px; padding: 15px; margin-bottom: 15px; cursor: pointer; transition: 0.2s; }
+        .interactive-card:hover { border-color: var(--accent); background: #141b2d; }
+        .theory-details { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--b); color: var(--tl); font-size: 0.95rem; }
+        .theory-details strong { color: var(--t); }
+        
+        /* Grid Geral e Inputs */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; }
+        .field { display: flex; flex-direction: column; gap: 5px; }
+        label { font-weight: 500; font-size: 0.9rem; color: var(--tl); }
+        input { padding: 12px; background: #0f172a; border: 1px solid var(--b); border-radius: 8px; font-size: 1rem; color: var(--t); outline: none; }
+        input:focus { border-color: var(--accent); }
+        button { background: var(--p); color: white; border: none; padding: 14px; border-radius: 8px; font-weight: 700; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px; transition: 0.2s; }
+        button:hover { background: #1d4ed8; transform: translateY(-1px); }
+        
+        /* Resultados Calculadora */
+        .box { margin-top: 25px; padding: 20px; background: #111827; border-radius: 10px; border: 1px solid var(--b); }
+        .row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--b); }
         .row:last-child { border-bottom: none; }
-        .row span:last-child { font-weight: 700; }
-        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-top: 20px; }
-        .card { background: #f8fafc; border: 1px solid var(--b); border-radius: 8px; padding: 15px; border-top: 4px solid var(--p); }
-        .card.ch { border-top-color: #eab308; }
-        .card.fl { border-top-color: #22c55e; }
-        .card-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 10px; }
-        .time { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--b); font-weight: bold; color: var(--p); }
+        .row span:first-child { color: var(--tl); }
+        .row span:last-child { font-weight: 700; color: var(--accent); }
+        
+        /* Simulador de Corrida Dinâmico */
+        .track-container { background: #111827; border: 1px solid var(--b); border-radius: 12px; padding: 20px; margin-top: 20px; }
+        .race-track { position: relative; height: 60px; background: #1e293b; border-radius: 8px; margin: 15px 0; overflow: hidden; border-left: 5px solid #22c55e; border-right: 5px solid #ef4444; }
+        .lane-label { position: absolute; top: 5px; left: 10px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; color: var(--tl); z-index: 2; }
+        .runner { position: absolute; bottom: 8px; left: 0; font-size: 1.8rem; transition: left 0.1s linear; will-change: left; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px; margin-top: 20px; }
+        .animal-card { background: #1e293b; border: 1px solid var(--b); border-radius: 10px; padding: 15px; position: relative; }
+        .animal-card h3 { font-size: 1.1rem; margin-bottom: 10px; color: var(--accent); }
+        .animal-card p { font-size: 0.85rem; color: var(--tl); margin-bottom: 4px; display: flex; justify-content: space-between; }
+        .animal-card p span { color: var(--t); font-weight: 600; }
+        .final-time { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--b); font-weight: bold; font-size: 1rem; text-align: right; color: #22c55e; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>Portal de Física Interativa</h1>
+    <h1>Portal de Física & Biomecânica</h1>
     
     <div class="tabs">
-        <button class="tab-btn active" onclick="tab('teoria')">Teoria</button>
-        <button class="tab-btn" onclick="tab('calc')">Calculadora</button>
-        <button class="tab-btn" onclick="tab('sim')">Simulador Animal</button>
+        <button class="tab-btn active" onclick="tab('teoria')">📚 Exploração Teórica</button>
+        <button class="tab-btn" onclick="tab('calc')">⚡ Calculadora de Forças</button>
+        <button class="tab-btn" onclick="tab('sim')">🏁 Pista de Corrida Interativa</button>
     </div>
     
+    <!-- ABA 1: TEORIA INTERATIVA -->
     <div id="teoria" class="tab-content active">
-        <h2>Cinemática</h2>
-        <ul>
-            <li><strong>Deslocamento (m):</strong> Mudança de posição no espaço.</li>
-            <li><strong>Velocidade (m/s):</strong> Taxa de deslocamento pelo tempo ($v = d / t$).</li>
-            <li><strong>Aceleração (m/s²):</strong> Variação da velocidade pelo tempo ($a = v / t$).</li>
-        </ul>
-        <h2>Dinâmica e Energia</h2>
-        <ul>
-            <li><strong>Força (N):</strong> Ação que muda o movimento ($F = m \cdot a$).</li>
-            <li><strong>Trabalho (J):</strong> Energia gasta no deslocamento ($T = F \cdot d$).</li>
-            <li><strong>Potência (W):</strong> Rapidez com que o trabalho é feito ($P = T / t$).</li>
-        </ul>
+        <p style="margin-bottom: 20px; color: var(--tl);">Clique nos blocos abaixo para expandir e simular mentalmente a física aplicada à engenharia e biologia:</p>
+        
+        <div class="interactive-card" onclick="toggleTheory(this)">
+            <strong>📐 Cinemática: Deslocamento, Velocidade e Aceleração</strong>
+            <div class="theory-details">
+                O <strong>Deslocamento (m)</strong> mede a mudança espacial de um ponto ao outro. A <strong>Velocidade (m/s)</strong> indica o quão rápido esse espaço é vencido. A <strong>Aceleração (m/s²)</strong> dita o ritmo com que a velocidade cresce. 
+                <br><br><em>Exemplo Biológico:</em> Um guepardo precisa de alta aceleração para atingir sua velocidade de caça antes que a presa escape do seu raio de deslocamento.
+            </div>
+        </div>
+
+        <div class="interactive-card" onclick="toggleTheory(this)">
+            <strong>💥 Dinâmica: Massa e Força Resultante</strong>
+            <div class="theory-details">
+                Pela Segunda Lei de Newton ($F = m \cdot a$), a <strong>Força (N)</strong> é o agente que altera o estado de movimento de um corpo. Quanto maior a <strong>Massa (kg)</strong> do objeto, maior será a força necessária para acelerá-lo.
+                <br><br><em>Paradoxo da Mosca:</em> Uma mosca possui aceleração alta porque sua massa é infinitesimal, exigindo forças minúsculas de suas asas para mudar drasticamente de direção.
+            </div>
+        </div>
+
+        <div class="interactive-card" onclick="toggleTheory(this)">
+            <strong>🔋 Energética: Trabalho Mecânico e Potência</strong>
+            <div class="theory-details">
+                O <strong>Trabalho (J)</strong> quantifica a energia gasta ou transformada pela aplicação de uma força sobre uma distância. A <strong>Potência (W)</strong> calcula o fluxo dessa energia no tempo ($P = T/t$), ou seja, a capacidade do motor ou músculo de aplicar força de forma explosiva.
+                <br><br><em>Comparativo de Motores:</em> O músculo humano gera alta potência por períodos curtos (explosão muscular), enquanto insetos geram potências baixas em escala bruta, mas absurdamente eficientes em frequência de batimento.
+            </div>
+        </div>
     </div>
     
+    <!-- ABA 2: CALCULADORA OPERACIONAL -->
     <div id="calc" class="tab-content">
-        <p>Calcule a física cinemática e dinâmica a partir do repouso.</p>
         <div class="grid">
-            <div class="field"><label>Massa (kg)</label><input type="number" id="m" placeholder="Ex: 10"></div>
-            <div class="field"><label>Deslocamento (m)</label><input type="number" id="d" placeholder="Ex: 100"></div>
-            <div class="field"><label>Tempo (s)</label><input type="number" id="t" placeholder="Ex: 5"></div>
+            <div class="field"><label>Massa do Objeto (kg)</label><input type="number" id="m" placeholder="Ex: 75"></div>
+            <div class="field"><label>Deslocamento Alvo (m)</label><input type="number" id="d" placeholder="Ex: 100"></div>
+            <div class="field"><label>Tempo Decorrido (s)</label><input type="number" id="t" placeholder="Ex: 10"></div>
         </div>
-        <button onclick="calcular()">Calcular</button>
+        <button onclick="calcular()">Computar Variáveis Dinâmicas</button>
         <div class="box" id="resC" style="display:none;">
-            <div class="row"><span>Velocidade Média:</span><span id="rV">0 m/s</span></div>
-            <div class="row"><span>Aceleração Média:</span><span id="rA">0 m/s²</span></div>
-            <div class="row"><span>Força Resultante:</span><span id="rF">0 N</span></div>
-            <div class="row"><span>Trabalho Realizado:</span><span id="rT">0 J</span></div>
-            <div class="row"><span>Energia Cinética:</span><span id="rE">0 J</span></div>
-            <div class="row"><span>Potência Média:</span><span id="rP">0 W</span></div>
+            <h2>Resultados Analíticos:</h2>
+            <div class="row"><span>Velocidade Média Calculada:</span><span id="rV">0 m/s</span></div>
+            <div class="row"><span>Aceleração Média Constante:</span><span id="rA">0 m/s²</span></div>
+            <div class="row"><span>Força Resultante Necessária:</span><span id="rF">0 N</span></div>
+            <div class="row"><span>Trabalho Mecânico Executado:</span><span id="rT">0 J</span></div>
+            <div class="row"><span>Energia Cinética de Pico:</span><span id="rE">0 J</span></div>
+            <div class="row"><span>Potência Média do Sistema:</span><span id="rP">0 W</span></div>
         </div>
     </div>
     
+    <!-- ABA 3: SIMULADOR ANIMAL INTERATIVO (PISTA DE CORRIDA) -->
     <div id="sim" class="tab-content">
-        <p>Compare o tempo de travessia com dados físicos e biológicos reais.</p>
-        <div class="field" style="margin-bottom: 15px;">
-            <label>Distância da Pista (metros):</label>
-            <input type="number" id="dp" value="100">
+        <p style="margin-bottom: 15px; color: var(--tl);">Defina a extensão do ambiente. Ao clicar em simular, os seres se moverão em tempo real baseados nas suas capacidades mecânicas máximas.</p>
+        <div class="field" style="margin-bottom: 20px; max-width: 300px;">
+            <label>Comprimento da Pista (metros):</label>
+            <input type="number" id="dp" value="100" min="5">
         </div>
-        <button onclick="simular()">Simular Corrida</button>
-        <div class="cards" id="resS" style="display:none;">
-            <div class="card ch">
-                <div class="card-title">🐆 Guepardo</div>
-                <p>• Peso: 50 kg | Vel: 29 m/s</p>
-                <p>• Acel: 10 m/s² | Força: 500 N</p>
-                <p>• Potência: ~12000 W</p>
-                <div class="time">Tempo: <span id="tC">0s</span></div>
+        <button onclick="iniciarCorrida()">Disparar Cronômetro e Corrida 🏁</button>
+        
+        <div class="track-container">
+            <div class="race-track">
+                <div class="lane-label">🐆 Guepardo</div>
+                <div class="runner" id="animCheetah">🐆</div>
             </div>
-            <div class="card">
-                <div class="card-title">🏃 Humano</div>
-                <p>• Peso: 80 kg | Vel: 12 m/s</p>
-                <p>• Acel: 4.5 m/s² | Força: 360 N</p>
-                <p>• Potência: ~2200 W</p>
-                <div class="time">Tempo: <span id="tH">0s</span></div>
+            <div class="race-track">
+                <div class="lane-label">🏃 Humano</div>
+                <div class="runner" id="animHuman">🏃</div>
             </div>
-            <div class="card fl">
-                <div class="card-title">🪰 Mosca</div>
-                <p>• Peso: 0.00002 kg | Vel: 2.2 m/s</p>
-                <p>• Acel: 2.5 m/s² | Força: 0.00005 N</p>
-                <p>• Potência: ~0.0001 W</p>
-                <div class="time">Tempo: <span id="tF">0s</span></div>
+            <div class="race-track">
+                <div class="lane-label">🪰 Mosca</div>
+                <div class="runner" id="animFly">🪰</div>
             </div>
         </div>
-    </div>
-</div>
 
-<script>
-function tab(id) {
-    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    event.currentTarget.classList.add('active');
-}
-
-function calcular() {
-    const m = parseFloat(document.getElementById('m').value), d = parseFloat(document.getElementById('d').value), t = parseFloat(document.getElementById('t').value);
-    if(isNaN(m)||isNaN(d)||isNaN(t)||t<=0) return alert("Insira valores válidos!");
-    const v = d/t, a = (2*d)/Math.pow(t,2), f = m*a, tr = f*d, e = 0.5*m*v*v, p = tr/t;
-    document.getElementById('rV').innerText = v.toFixed(2)+' m/s';
-    document.getElementById('rA').innerText = a.toFixed(2)+' m/s²';
-    document.getElementById('rF').innerText = f.toFixed(2)+' N';
-    document.getElementById('rT').innerText = tr.toFixed(2)+' J';
-    document.getElementById('rE').innerText = e.toFixed(2)+' J';
-    document.getElementById('rP').innerText = p.toFixed(2)+' W';
-    document.getElementById('resC').style.display = 'block';
-}
-
-function simular() {
-    const d = parseFloat(document.getElementById('dp').value);
-    if(isNaN(d)||d<=0) return alert("Insira uma distância válida!");
-    document.getElementById('tC').innerText = (d/29).toFixed(2)+' s';
-    document.getElementById('tH').innerText = (d/12).toFixed(2)+' s';
-    document.getElementById('tF').innerText = (d/2.2).toFixed(2)+' s';
-    document.getElementById('resS').style.display = 'grid';
-}
-</script>
-</body>
-</html>
