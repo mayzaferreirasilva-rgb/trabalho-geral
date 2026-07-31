@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Física: Cinemática e Dinâmica</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+        }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: var(--card);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        h1 { font-size: 1.5rem; text-align: center; margin-bottom: 25px; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 500; }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        button {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        button:hover { background: #1d4ed8; }
+        .results {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px solid #e2e8f0;
+            display: none;
+        }
+        .results h2 { font-size: 1.2rem; margin-bottom: 15px; }
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .result-item span:first-child { font-weight: 500; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Calculadora de Física</h1>
+    
+    <div class="input-group">
+        <label for="massa">Massa (kg):</label>
+        <input type="number" id="massa" placeholder="Ex: 10" step="any" min="0">
+    </div>
+    
+    <div class="input-group">
+        <label for="distancia">Deslocamento / Distância (m):</label>
+        <input type="number" id="distancia" placeholder="Ex: 100" step="any" min="0">
+    </div>
+    
+    <div class="input-group">
+        <label for="tempo">Tempo (s):</label>
+        <input type="number" id="tempo" placeholder="Ex: 5" step="any" min="0.001">
+    </div>
+
+    <button onclick="calcularFisica()">Calcular Resultados</button>
+
+    <div class="results" id="outputSection">
+        <h2>Resultados Obtidos:</h2>
+        <div class="result-item"><span>Velocidade Média:</span><span id="resVel">0 m/s</span></div>
+        <div class="result-item"><span>Aceleração Constante:</span><span id="resAce">0 m/s²</span></div>
+        <div class="result-item"><span>Força Resultante:</span><span id="resFor">0 N</span></div>
+        <div class="result-item"><span>Trabalho Realizado:</span><span id="resTra">0 J</span></div>
+        <div class="result-item"><span>Energia Cinética Máxima:</span><span id="resEne">0 J</span></div>
+        <div class="result-item"><span>Potência Média:</span><span id="resPot">0 W</span></div>
+    </div>
+</div>
+
+<script>
+function calcularFisica() {
+    const m = parseFloat(document.getElementById('massa').value);
+    const d = parseFloat(document.getElementById('distancia').value);
+    const t = parseFloat(document.getElementById('tempo').value);
+
+    if (isNaN(m) || isNaN(d) || isNaN(t) || t <= 0) {
+        alert("Por favor, insira valores válidos e certifique-se de que o tempo seja maior que zero.");
+        return;
+    }
+
+    // Fórmulas físicas (Movimento Uniformemente Variado partindo do repouso)
+    const velocidade = d / t;
+    const aceleracao = (2 * d) / Math.pow(t, 2);
+    const forca = m * aceleracao;
+    const trabalho = forca * d;
+    const energiaCinetica = 0.5 * m * Math.pow(velocidade, 2);
+    const potencia = trabalho / t;
+
+    // Atualiza a tela
+    document.getElementById('resVel').innerText = `${velocidade.toFixed(2)} m/s`;
+    document.getElementById('resAce').innerText = `${aceleracao.toFixed(2)} m/s²`;
+    document.getElementById('resFor').innerText = `${forca.toFixed(2)} N`;
+    document.getElementById('resTra').innerText = `${trabalho.toFixed(2)} J`;
+    document.getElementById('resEne').innerText = `${energiaCinetica.toFixed(2)} J`;
+    document.getElementById('resPot').innerText = `${potencia.toFixed(2)} W`;
+
+    // Mostra o bloco de resultados
+    document.getElementById('outputSection').style.display = 'block';
+}
+</script>
+
+</body>
+</html>
